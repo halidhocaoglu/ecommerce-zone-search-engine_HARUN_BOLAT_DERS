@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Yerel çalıştırma kanıtları; teslim özeti reports/validation_summary.json içindedir.
+reports/*test_results.xml
+reports/*test_run.txt
+.runtime/
