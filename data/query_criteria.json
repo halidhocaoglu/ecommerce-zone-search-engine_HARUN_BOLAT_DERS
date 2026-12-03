@@ -1,0 +1,122 @@
+[
+  {
+    "query_id": 1,
+    "query": "apple",
+    "criterion": "Apple markalı bütün ürünler; yorumdaki rakip marka ifadeleri hariç.",
+    "relevant_count": 20
+  },
+  {
+    "query_id": 2,
+    "query": "samsung",
+    "criterion": "Samsung markalı bütün ürünler.",
+    "relevant_count": 30
+  },
+  {
+    "query_id": 3,
+    "query": "sony",
+    "criterion": "Sony markalı bütün ürünler.",
+    "relevant_count": 10
+  },
+  {
+    "query_id": 4,
+    "query": "telefon",
+    "criterion": "Telefon kategorisindeki ürünler; telefon aksesuarları hariç.",
+    "relevant_count": 25
+  },
+  {
+    "query_id": 5,
+    "query": "bilgisayar",
+    "criterion": "Bilgisayar kategorisindeki ürünler; çevre birimleri hariç.",
+    "relevant_count": 25
+  },
+  {
+    "query_id": 6,
+    "query": "kablosuz kulaklık",
+    "criterion": "Kulaklık kategorisindeki Bluetooth ürünler; kablolu olanlar hariç.",
+    "relevant_count": 20
+  },
+  {
+    "query_id": 7,
+    "query": "oyun bilgisayarı",
+    "criterion": "Harici ekran kartı belirtilen bilgisayarlar.",
+    "relevant_count": 5
+  },
+  {
+    "query_id": 8,
+    "query": "gürültü engelleme",
+    "criterion": "Açıklamasında aktif gürültü engelleme bulunan kulaklıklar.",
+    "relevant_count": 15
+  },
+  {
+    "query_id": 9,
+    "query": "4k televizyon",
+    "criterion": "4K özellikli televizyonlar.",
+    "relevant_count": 25
+  },
+  {
+    "query_id": 10,
+    "query": "oled televizyon",
+    "criterion": "OLED paneli olan televizyonlar; AMOLED telefonlar hariç.",
+    "relevant_count": 5
+  },
+  {
+    "query_id": 11,
+    "query": "android tablet",
+    "criterion": "Açıklamasında Android bulunan tabletler.",
+    "relevant_count": 15
+  },
+  {
+    "query_id": 12,
+    "query": "kalem tablet",
+    "criterion": "Kalem desteği belirtilen tabletler.",
+    "relevant_count": 25
+  },
+  {
+    "query_id": 13,
+    "query": "hızlı şarj",
+    "criterion": "Hızlı şarj özelliği açıklamada belirtilen ürünler.",
+    "relevant_count": 20
+  },
+  {
+    "query_id": 14,
+    "query": "ssd",
+    "criterion": "Dahili veya harici SSD depolaması belirtilen ürünler.",
+    "relevant_count": 30
+  },
+  {
+    "query_id": 15,
+    "query": "ofis",
+    "criterion": "Ofis amacı açıklamasında veya olumlu yorumda belirtilen ürünler.",
+    "relevant_count": 25
+  },
+  {
+    "query_id": 16,
+    "query": "hafif",
+    "criterion": "Hafiflik açıklamada veya olumlu yorumda açıkça belirtilen ürünler.",
+    "relevant_count": 15
+  },
+  {
+    "query_id": 17,
+    "query": "pil uzun",
+    "criterion": "Yorumda pil uzun gidiyor ifadesi bulunan ürünler.",
+    "relevant_count": 10
+  },
+  {
+    "query_id": 18,
+    "query": "kablosuz fare",
+    "criterion": "Bluetooth fare ürünleri.",
+    "relevant_count": 5
+  },
+  {
+    "query_id": 19,
+    "query": "kamera telefon",
+    "criterion": "Açıklama veya yorumda kamera niteliği belirtilen telefonlar.",
+    "relevant_count": 15
+  },
+  {
+    "query_id": 20,
+    "query": "buzdolabı",
+    "criterion": "Katalogda buzdolabı yok; alaka listesi boş.",
+    "relevant_count": 0
+  }
+]
