@@ -1,4 +1,4 @@
-"""A/B/C modellerini aynı 20 insan etiketli sorguyla karşılaştır.
+"""A/B/C modellerini aynı 20 etiketli sorguyla karşılaştır.
 
 Repo kökünden: python -m experiments.comparison
 Varsayılan girdiler data/products.csv ve data/queries.json, çıktı ise

@@ -423,6 +423,9 @@ def test_cli_reports_missing_dependencies_without_creating_output(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.setitem(sys.modules, "src", None)
+    # Çekirdek testleri modülü önceden yüklemiş olabilir; gerçek eksiklik
+    # senaryosunu test sırasından bağımsız olarak simüle et.
+    monkeypatch.setitem(sys.modules, "src.search_engine", None)
     output = tmp_path / "missing" / "comparison.csv"
     assert comparison.main([
         "--products", str(tmp_path / "missing.csv"),
