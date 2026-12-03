@@ -45,4 +45,3 @@ def weighted_zone_score(
     zones = [zone for zone in ZONES if matches.get(zone, 0) > 0]
     score = fsum(weights[zone] * matches[zone] / term_count for zone in zones)
     return round(min(1.0, max(0.0, score)), 12), zones
-

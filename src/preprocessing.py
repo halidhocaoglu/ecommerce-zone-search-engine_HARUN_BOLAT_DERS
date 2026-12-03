@@ -17,4 +17,3 @@ def tokenize(text: str | None) -> list[str]:
     normalized = unicodedata.normalize("NFKC", text)
     normalized = normalized.translate(str.maketrans({"I": "ı", "İ": "i"})).lower()
     return re.findall(r"[^\W_]+", normalized, flags=re.UNICODE)
-

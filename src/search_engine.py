@@ -89,4 +89,3 @@ class SearchEngine:
             results.append({**product, "score": score, "matched_zones": zones})
         results.sort(key=lambda product: (-product["score"], product["id"]))
         return results[:top_k]
-

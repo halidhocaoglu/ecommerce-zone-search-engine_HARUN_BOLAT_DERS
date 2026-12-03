@@ -39,4 +39,3 @@ class ZoneIndex:
             "zones": zones,
             "total_postings": sum(item["postings"] for item in zones.values()),
         }
-

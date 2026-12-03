@@ -25,4 +25,3 @@ def matches_filters(product, category, min_price, max_price, min_rating) -> bool
         and (max_price is None or product["price"] <= max_price)
         and (min_rating is None or product["rating"] >= min_rating)
     )
-
