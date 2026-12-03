@@ -1,5 +1,15 @@
 # Çok Alanlı E-Ticaret Ürün Arama Motoru — Arayüz ve Analitik Raporu
 
+> **3 Aralık 2026 entegrasyon eki:** Aşağıdaki metin ikinci geliştiricinin önceki
+> sprint raporudur ve korunmuştur. Güncel durumda gerçek SearchEngine, 150 ürünlük
+> sentetik katalog, 20 sorgu, karşılaştırma CSV'si ve beş PNG hazırdır. Birleşik
+> test paketi **203 geçti, 0 hata/başarısız/atlanan** sonucunu vermiştir.
+> Güncel ölçümler ve önceki açık maddelerin durumu [final_report.md](final_report.md)
+> ile [validation_summary.json](validation_summary.json) içindedir.
+> Etiketler asistanın yazdığı içerik ölçütleriyle üretilmiştir; bağımsız insan
+> etiketlemesi yapılmamıştır. Aşağıdaki geçmiş 155 testin 47'sinin dosyaları
+> depoya dahil edilmemiştir; yeni doğrulamada bunlar varmış gibi sayılmamıştır.
+
 Rapor tarihi: **30 Kasım 2026**, Europe/Istanbul. Çalışma dalı: `feature/interface-analytics`.
 Kapsam: ikinci geliştiricinin web arayüzü, metrikler, deney karşılaştırması, grafikler ve testleri.
 Planlanan tamamlanma: 3 Aralık 2026; teslim: 4 Aralık 2026.

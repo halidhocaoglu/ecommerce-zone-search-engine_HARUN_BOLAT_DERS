@@ -290,6 +290,11 @@ def main(
     """Ekranı kur; farklı dosya yolu yalnızca açık test enjeksiyonu içindir."""
     st.set_page_config(page_title="Çok Alanlı Ürün Arama", page_icon="🔎", layout="wide")
     st.title("Çok Alanlı E-Ticaret Ürün Arama Motoru")
+    st.caption(
+        "Demo kataloğu sentetiktir: fiyatlar, teknik özellikler ve yorumlar "
+        "güncel piyasa verisi değildir. Deney etiketleri ürün içeriğine dayalı "
+        "kurallarla hazırlanmıştır; bağımsız insan değerlendirmesi yapılmamıştır."
+    )
     search_tab, analysis_tab = st.tabs(["Ürün Arama", "Deneysel Analiz"])
     with search_tab:
         _render_search_tab(products_path)

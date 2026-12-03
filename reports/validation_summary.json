@@ -1,0 +1,90 @@
+{
+  "validation_date": "2026-12-03",
+  "timezone": "Europe/Istanbul",
+  "python": "3.11.5",
+  "packages": {
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "streamlit": "1.52.2",
+    "matplotlib": "3.10.8",
+    "pytest": "8.4.2",
+    "pyarrow": "26.0.1"
+  },
+  "tests": {
+    "tests": "203",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "18.210"
+  },
+  "test_cases_by_module": {
+    "tests.test_evaluation": 108,
+    "tests.test_integration": 10,
+    "tests.test_search_engine": 85
+  },
+  "core_test_functions": 39,
+  "catalog": {
+    "products": 150,
+    "categories": {
+      "Telefon": 25,
+      "Bilgisayar": 25,
+      "Kulaklık": 25,
+      "Televizyon": 25,
+      "Tablet": 25,
+      "Aksesuar": 25
+    },
+    "brands": 19,
+    "price_min": 400.0,
+    "price_max": 55860.0,
+    "rating_min": 3.5,
+    "rating_max": 4.9
+  },
+  "index": {
+    "product_count": 150,
+    "zones": {
+      "title": {
+        "unique_terms": 86,
+        "postings": 910
+      },
+      "brand": {
+        "unique_terms": 19,
+        "postings": 150
+      },
+      "description": {
+        "unique_terms": 111,
+        "postings": 2144
+      },
+      "review": {
+        "unique_terms": 128,
+        "postings": 1475
+      }
+    },
+    "total_postings": 4679
+  },
+  "http_status": {
+    "/": 200,
+    "/_stcore/health": 200
+  },
+  "ui_validation": "Streamlit AppTest; real SearchEngine; 5 charts; no browser visual audit",
+  "labels": "Assistant-authored deterministic product-content criteria; no independent human annotation",
+  "source_base": "e9282fc",
+  "interface_commit": "200d8fe",
+  "branch": "feature/search-core",
+  "git": {
+    "branch": "feature/search-core",
+    "base_commit": "e9282fc",
+    "preserved_interface_commit": "200d8fe",
+    "development_commits": [
+      "22d8263",
+      "451276e",
+      "5493f18"
+    ],
+    "identity_scope": "local repository only",
+    "remote_push_performed": false,
+    "remote_merge_performed": false
+  },
+  "secret_pattern_scan": {
+    "matches": 0,
+    "scope": "deliverable text files; common private key, GitHub, OpenAI and AWS key patterns"
+  }
+}
