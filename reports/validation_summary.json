@@ -1,30 +1,235 @@
 {
-  "validation_date": "2026-12-03",
+  "validation_date": "2026-12-29",
+  "deadline": "2026-12-30",
   "timezone": "Europe/Istanbul",
-  "python": "3.11.5",
-  "packages": {
-    "pandas": "2.2.3",
-    "numpy": "2.2.6",
-    "streamlit": "1.52.2",
-    "matplotlib": "3.10.8",
-    "pytest": "8.4.2",
-    "pyarrow": "26.0.1"
+  "scope": "Pre-push clean installation in a separate temporary directory, from tracked project files. Post-push clone acceptance is a separate delivery check.",
+  "source_base_commit": "2695c66ebe9cbaae80a41fb91d7d954113f357d0",
+  "application_algorithms_tests_and_requirements_changed": false,
+  "setup": {
+    "new_venv": true,
+    "existing_project_venv_used": false,
+    "system_site_packages": false,
+    "installation": "python -m venv .venv; .venv/Scripts/python.exe -m pip install -r requirements.txt",
+    "installation_exit_code": 0,
+    "environment_variables_required": false,
+    "external_services_required": false,
+    "api_keys_required": false
   },
-  "tests": {
-    "tests": "203",
-    "failures": "0",
-    "errors": "0",
-    "skipped": "0",
-    "time": "18.210"
+  "acceptance": {
+    "started_at": "2026-12-29T15:47:44.875562+03:00",
+    "python": "3.11.5",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "isolated_venv": true,
+    "commands": [
+      {
+        "command": "python -m pip check",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m pytest tests/test_search_engine.py -v",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m pytest -v",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m experiments.comparison",
+        "exit_code": 0
+      },
+      {
+        "command": "python -m experiments.visualization",
+        "exit_code": 0
+      }
+    ],
+    "pip_check": "No broken requirements found.",
+    "installed_packages": {
+      "altair": "6.4.0",
+      "attrs": "26.1.0",
+      "blinker": "1.9.0",
+      "cachetools": "6.2.6",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "gitdb": "4.0.12",
+      "GitPython": "3.2.1",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "Jinja2": "3.1.6",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.10.8",
+      "narwhals": "2.31.0",
+      "numpy": "2.2.6",
+      "packaging": "26.4",
+      "pandas": "2.2.3",
+      "pillow": "12.3.0",
+      "pip": "23.2.1",
+      "pluggy": "1.7.0",
+      "protobuf": "6.33.6",
+      "pyarrow": "27.0.0",
+      "pydeck": "0.9.4",
+      "Pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "8.4.2",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "setuptools": "65.5.0",
+      "smmap": "5.0.3",
+      "streamlit": "1.52.2",
+      "tenacity": "9.2.1",
+      "toml": "0.10.2",
+      "tornado": "6.6.2",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "watchdog": "6.0.0"
+    },
+    "tests": {
+      "passed": 203,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 25.54,
+      "by_module": {
+        "tests/test_evaluation.py": 108,
+        "tests/test_integration.py": 10,
+        "tests/test_search_engine.py": 85
+      }
+    },
+    "ui_validation": {
+      "method": "Streamlit AppTest with real SearchEngine",
+      "search": true,
+      "category_price_rating_filters": true,
+      "models_ABC": true,
+      "empty_and_unmatched_queries": true,
+      "analysis_table": true,
+      "charts": 5,
+      "browser_visual_audit": false
+    },
+    "index": {
+      "product_count": 150,
+      "zones": {
+        "title": {
+          "unique_terms": 86,
+          "postings": 910
+        },
+        "brand": {
+          "unique_terms": 19,
+          "postings": 150
+        },
+        "description": {
+          "unique_terms": 111,
+          "postings": 2144
+        },
+        "review": {
+          "unique_terms": 128,
+          "postings": 1475
+        }
+      },
+      "total_postings": 4679
+    },
+    "reproducibility": {
+      "quality_metrics_match_saved": true,
+      "repeated_graphs_identical": true,
+      "png_count": 5,
+      "graphs": {
+        "precision_at_5": {
+          "size": [
+            1663,
+            1083
+          ],
+          "sha256": "fb84339e803aedd39c0fcef87e5ac05199722fa8c286b87ea18a4f5a9bfffa4b"
+        },
+        "recall_at_10": {
+          "size": [
+            1663,
+            1083
+          ],
+          "sha256": "b2cceeb6f5ea9d978f1fc703715ce5137e0024c106cef2d464fc9f404ed86ccf"
+        },
+        "estimated_ctr_at_10": {
+          "size": [
+            1663,
+            1083
+          ],
+          "sha256": "0b84f1a3bd993a82e4ae286246f7b3e9677ddcab9fb81361d71f6fd643f0cb2c"
+        },
+        "mean_query_time_ms": {
+          "size": [
+            1663,
+            1083
+          ],
+          "sha256": "30397cd7fbff36e5752209293f4b145bc22758db915296bf4bec28191af25b67"
+        },
+        "weight_distribution": {
+          "size": [
+            1663,
+            1083
+          ],
+          "sha256": "2dfe3d8c0e40aa655642cbf6f12ece9001e2acf0674c4484525dfecfd4c998f0"
+        }
+      },
+      "regenerated_results": [
+        {
+          "model": "A",
+          "model_name": "Standart",
+          "query_count": 20,
+          "precision_at_5": 0.85,
+          "precision_at_10": 0.825,
+          "recall_at_5": 0.3441666666666666,
+          "recall_at_10": 0.5650000000000001,
+          "f1_at_5": 0.4469047619047619,
+          "estimated_ctr_at_10": 0.721,
+          "mean_query_time_ms": 0.0798149994807317
+        },
+        {
+          "model": "B",
+          "model_name": "Eşit",
+          "query_count": 20,
+          "precision_at_5": 0.85,
+          "precision_at_10": 0.825,
+          "recall_at_5": 0.3483333333333333,
+          "recall_at_10": 0.5691666666666666,
+          "f1_at_5": 0.4519047619047619,
+          "estimated_ctr_at_10": 0.721,
+          "mean_query_time_ms": 0.0711050015524961
+        },
+        {
+          "model": "C",
+          "model_name": "Başlık odaklı",
+          "query_count": 20,
+          "precision_at_5": 0.85,
+          "precision_at_10": 0.8,
+          "recall_at_5": 0.3441666666666666,
+          "recall_at_10": 0.5525,
+          "f1_at_5": 0.4469047619047619,
+          "estimated_ctr_at_10": 0.7152499999999999,
+          "mean_query_time_ms": 0.0722950062481686
+        }
+      ],
+      "catalog_and_labels": "verified by test_catalog_and_labels_reproducible_and_consistent"
+    },
+    "http_status": {
+      "/": 200,
+      "/_stcore/health": 200
+    },
+    "streamlit_command": "python -m streamlit run app.py --server.address=127.0.0.1 --server.headless=true",
+    "status": "PASS",
+    "finished_at": "2026-12-29T15:48:20.709767+03:00"
   },
-  "test_cases_by_module": {
-    "tests.test_evaluation": 108,
-    "tests.test_integration": 10,
-    "tests.test_search_engine": 85
-  },
-  "core_test_functions": 39,
   "catalog": {
     "products": 150,
+    "brands": 19,
     "categories": {
       "Telefon": 25,
       "Bilgisayar": 25,
@@ -33,58 +238,72 @@
       "Tablet": 25,
       "Aksesuar": 25
     },
-    "brands": 19,
     "price_min": 400.0,
     "price_max": 55860.0,
     "rating_min": 3.5,
     "rating_max": 4.9
   },
-  "index": {
-    "product_count": 150,
-    "zones": {
-      "title": {
-        "unique_terms": 86,
-        "postings": 910
-      },
-      "brand": {
-        "unique_terms": 19,
-        "postings": 150
-      },
-      "description": {
-        "unique_terms": 111,
-        "postings": 2144
-      },
-      "review": {
-        "unique_terms": 128,
-        "postings": 1475
-      }
+  "security_and_portability": {
+    "tracked_file_count": 31,
+    "python_files_scanned": 15,
+    "hardcoded_local_path_matches": [],
+    "tracked_environment_cache_or_secret_files": [],
+    "files_over_5_mib": [],
+    "largest_tracked_file": {
+      "path": "reports/graphs/weight_distribution.png",
+      "bytes": 87590
     },
-    "total_postings": 4679
-  },
-  "http_status": {
-    "/": 200,
-    "/_stcore/health": 200
-  },
-  "ui_validation": "Streamlit AppTest; real SearchEngine; 5 charts; no browser visual audit",
-  "labels": "Assistant-authored deterministic product-content criteria; no independent human annotation",
-  "source_base": "e9282fc",
-  "interface_commit": "200d8fe",
-  "branch": "feature/search-core",
-  "git": {
-    "branch": "feature/search-core",
-    "base_commit": "e9282fc",
-    "preserved_interface_commit": "200d8fe",
-    "development_commits": [
-      "22d8263",
-      "451276e",
-      "5493f18"
+    "required_artifacts_tracked": [
+      "data/products.csv",
+      "data/queries.json",
+      "data/query_criteria.json",
+      "reports/comparison_results.csv",
+      "reports/graphs/estimated_ctr_at_10.png",
+      "reports/graphs/mean_query_time_ms.png",
+      "reports/graphs/precision_at_5.png",
+      "reports/graphs/recall_at_10.png",
+      "reports/graphs/weight_distribution.png"
     ],
-    "identity_scope": "local repository only",
-    "remote_push_performed": false,
-    "remote_merge_performed": false
+    "artifacts_ignored": false,
+    "ignore_probes_passed": 8,
+    "third_party_imports": [
+      "matplotlib",
+      "pandas",
+      "pytest",
+      "streamlit"
+    ],
+    "requirements_complete": true,
+    "current_snapshot_secret_scan_exit_code": 0,
+    "history_secret_findings": 0,
+    "history_scope": "gitleaks git --log-opts=--all; all fetched refs; 9 reachable commits (7 non-merge commits scanned)",
+    "gitleaks_version": "8.30.1",
+    "github_anonymous_http": 200,
+    "github_public": true,
+    "github_default_branch": "main"
   },
-  "secret_pattern_scan": {
-    "matches": 0,
-    "scope": "deliverable text files; common private key, GitHub, OpenAI and AWS key patterns"
-  }
+  "preserved_artifact_sha256": {
+    "data/products.csv": "09b444020eb34af14316608c7a00091d4af9960d5d5500fa86d0558b062298af",
+    "data/queries.json": "6be4a7eedf8b13ba17006a9b5961e46891b871c287c75c47c795a3b6a1596594",
+    "data/query_criteria.json": "93f14b13bc345f8e6c93ecf17ada5312d7cd4a9b84c1cb3023254f5ce2e8d3ab",
+    "reports/comparison_results.csv": "1940c909833353ec8ffe3adbbeec5317fc514fa8eee19de5df0f468a6aed040d",
+    "reports/graphs/estimated_ctr_at_10.png": "0b84f1a3bd993a82e4ae286246f7b3e9677ddcab9fb81361d71f6fd643f0cb2c",
+    "reports/graphs/mean_query_time_ms.png": "89c8fa29d816dd6f2ca14874a69a863a3e2d8748b0589c92bc703a1b1d2ca48f",
+    "reports/graphs/precision_at_5.png": "fb84339e803aedd39c0fcef87e5ac05199722fa8c286b87ea18a4f5a9bfffa4b",
+    "reports/graphs/recall_at_10.png": "b2cceeb6f5ea9d978f1fc703715ce5137e0024c106cef2d464fc9f404ed86ccf",
+    "reports/graphs/weight_distribution.png": "2dfe3d8c0e40aa655642cbf6f12ece9001e2acf0674c4484525dfecfd4c998f0"
+  },
+  "documentation": {
+    "team_and_course_in_readme_and_three_reports": true,
+    "deadline_updated": true,
+    "relative_links_valid": true,
+    "windows_and_posix_setup_documented": true,
+    "linux_macos_execution_verified": false
+  },
+  "limitations": [
+    "No browser visual audit; Streamlit AppTest and live HTTP checks used.",
+    "Only Windows/Python 3.11.5 executed.",
+    "Gitleaks pattern-based scan found no secrets; this is not proof against every possible secret format.",
+    "Transitive dependencies are resolved by pip; installed versions are recorded.",
+    "CTR is estimated, not observed; catalog is synthetic and lacks independent human relevance assessment."
+  ]
 }

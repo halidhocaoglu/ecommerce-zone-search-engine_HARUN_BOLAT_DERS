@@ -1,75 +1,40 @@
-# Son Entegrasyon ve Teslim Raporu
+# Çok Alanlı E-Ticaret Ürün Arama Motoru — Final Teknik Raporu
 
-Tarih: **3 Aralık 2026**, Europe/Istanbul. Teslim: **4 Aralık 2026**.
-Bu ek, [çekirdek raporunu](core_report.md) ve ikinci geliştiricinin korunmuş
-[analitik raporunu](analytics_report.md) güncel entegrasyon kanıtlarıyla tamamlar.
-Önceki sprint sonuçları bu çalıştırmanın sonucu olarak sunulmaz.
+**Ekip lideri:** Oğuz Kaan Sakkaf — 2309111122
 
-## 1. Repository başlangıç durumu
+**Ekip üyesi:** Halid Hocaoğlu — 2309111175
 
-Açık `harun_bolat_proje` klasörü boştu; Git deposu veya kaydedilmemiş dosya yoktu.
-Belirtilen GitHub deposu klonlandı ve `git fetch origin` çalıştırıldı.
-Başlangıç main commit'i `e9282fc`, ikinci geliştiricinin katkısı `200d8fe`, ilk
-commit `da2b5a2` idi. Uzakta `main` ve `feature/interface-analytics` vardı;
-`feature/search-core` yoktu. Yerel geliştirme branch'i main üzerinden oluşturuldu.
+**Ders:** Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği
 
-## 2. İkinci geliştiricinin mevcut katkıları
+**GitHub:** https://github.com/halidhocaoglu/ecommerce-zone-search-engine_HARUN_BOLAT_DERS
 
-`app.py`, `experiments/{evaluation,comparison,visualization}.py`, paket dosyası,
-`tests/test_evaluation.py` ve `reports/analytics_report.md` mevcuttu.
-Arayüz branch'i PR #1 ile zaten main'e birleştirilmişti; tekrar merge gerekmedi.
-SearchEngine, ürün CSV'si, sorgu JSON'u ve requirements bulunmuyordu.
-Eski raporda anılan `tests/test_app.py` ile `tests/test_visualization.py` depoda
-yoktu; rapor da bu iki dosyanın staging dışında bırakıldığını belirtiyordu.
-Eski 155 test sonucu yeniden elde edilmiş gibi gösterilmedi.
+**Son teslim:** 30 Aralık 2026
 
-## 3. Oluşturulan dosyalar
+Rapor güncellemesi: 29 Aralık 2026 (Europe/Istanbul).
 
-- `src/__init__.py`, `preprocessing.py`, `zone_index.py`, `scoring.py`, `filters.py`, `search_engine.py`.
-- `data/products.csv`, `data/queries.json`, `data/query_criteria.json`.
-- `scripts/build_catalog.py`, `requirements.txt`.
-- `tests/test_search_engine.py`, `tests/test_integration.py`.
-- `reports/core_report.md`, `reports/final_report.md`, `reports/validation_summary.json`.
-- `reports/comparison_results.csv` ve `reports/graphs/` altında beş PNG.
+## 1. Proje amacı ve teorik altyapı
 
-Pytest'in XML ve terminal kayıtları yerelde tutulur ve `.gitignore` ile dışlanır;
-taşınabilir doğrulama özeti `validation_summary.json` içindedir. `.venv` depoya alınmaz.
+Amaç, e-ticaret ürününün başlık, marka, açıklama ve yorum alanlarını ayrı
+indeksleyerek açıklanabilir bir sıralama ve kategori/fiyat/puan filtreleme
+sunmaktır. Bölgesel ters indeks (zone indexing), terimi içeren ürün kimliklerini
+alan bazında tutar. Weighted Zone Score bu alanların önemini ağırlıklı toplamla
+modeller. Parametrik arama yapısal koşulları zorunlu tutar. Terim sıklığı, TF-IDF,
+öğrenilmiş sıralama veya anlamsal model kullanılmaz.
 
-## 4. Değiştirilen dosyalar ve sahiplik sınırı
+## 2. Algoritma mimarisi ve ters indeks
 
-| Dosya | Değişiklik |
-| --- | --- |
-| README.md | Mevcut ad/açıklama korunarak kurulum, mimari, kullanım, deney ve sınırlamalar eklendi |
-| .gitignore | Yerel test kayıtları ve çalışma artıkları dışlandı |
-| app.py | Beş satırlık sentetik veri ve etiket kaynağı açıklaması eklendi; arama/grafik mantığı korunuyor |
-| tests/test_evaluation.py | Üç satırla önbellekteki `src.search_engine` de eksik modül simülasyonuna dahil edildi; hiçbir beklenti silinmedi |
-| experiments/comparison.py | Docstring'deki “insan etiketli” ifadesi “etiketli” yapıldı; hesaplama aynı |
-| reports/analytics_report.md | Geçmiş içeriğe dokunmadan en üste tarihli entegrasyon eki eklendi |
+```text
+products.csv → şema/tip doğrulama → ortak Unicode tokenizasyonu
+             → title/brand/description/review ters indeksleri
+sorgu → aynı tokenizasyon → postings birleşimi (OR) → parametrik filtreler
+      → ağırlıklı skor → (-score, id) sıralama → top_k → Streamlit / deneyler
+```
 
-Sorgu dosyası ikinci geliştiricinin alanında olmakla birlikte depoda yoktu.
-Deney için gereken bu eksik girdi son entegrasyonda tamamlandı; mevcut bir etiket
-veya ürün ID'si değiştirilmedi. `evaluation.py` ve `visualization.py` değiştirilmedi.
-
-## 5. Tamamlanan çekirdek modüller
-
-CSV şema/tip doğrulama; Türkçe Unicode tokenizasyonu; dört bölgesel ters indeks;
-tek ve çok terimli Weighted Zone Score; kategori/fiyat/puan filtreleri;
-deterministik top-K sıralama ve ortak `SearchEngine.search()` API'si hazırdır.
-İndeks her sorguda yeniden oluşturulmaz. Boş sorgu filtreli taramadır.
-İç ürün verisi arama sonuçlarının değiştirilmesinden etkilenmez.
-
-## 6. Veri seti istatistikleri
-
-150 ürün; 19 marka; Telefon/Bilgisayar/Kulaklık/Televizyon/Tablet/Aksesuar
-kategorilerinde 25'er ürün. 30 temel ürünün beş paket çeşidi vardır.
-Fiyat aralığı 400–55.860 TL, puan aralığı 3,5–4,9'dur.
-**Veri sentetiktir; gerçek fiyat, üretici teknik belgesi veya müşteri yorumu değildir.**
-
-20 sorgunun 19'u için alaka kayıtları, biri (`buzdolabı`) için boş liste vardır.
-Etiketler `query_criteria.json` içindeki içerik ölçütleriyle, motor sıralamasından
-bağımsız üretilmiştir. Bağımsız insan etiketlemesi yapılmamıştır.
-
-## 7. İndeks istatistikleri
+`SearchEngine` kataloğu ve indeksi bir kez yükler. `ZoneIndex.postings[zone][term]`
+bir `set[int]` ürün kimliği kümesidir. Her ürün/bölgenin benzersiz terimleri
+indekslenir; sorguda yalnız ilgili postings listeleri dolaşılır. Sorgu sonuçları
+iç katalogdan bağımsız yeni sözlüklerdir. Türkçe I→ı, İ→i dönüşümü, NFKC
+normalizasyonu ve Unicode harf/sayı tokenizasyonu iki tarafta ortaktır.
 
 | Bölge | Benzersiz terim | Postings |
 | --- | ---: | ---: |
@@ -79,136 +44,183 @@ bağımsız üretilmiştir. Bağımsız insan etiketlemesi yapılmamıştır.
 | review | 128 | 1.475 |
 | Toplam | 344 bölge-terim çifti | 4.679 |
 
-## 8. Gerçek test sonuçları
+344, bölgeler arasında ayrı sayılan terimlerin toplamıdır; global benzersiz
+terim sayısı değildir.
 
-| Paket | Geçen vaka |
-| --- | ---: |
-| Çekirdek: 39 test fonksiyonu | 85 |
-| Mevcut değerlendirme testleri | 108 |
-| Yeni gerçek motor/deney/arayüz entegrasyonu | 10 |
-| **Birleşik toplam** | **203** |
+## 3. Ağırlıklı skorlama formülü ve üç model
 
-Çekirdek çalıştırma: `85 passed in 0.33s`.
-Birleşik çalıştırma: `203 passed in 18.21s`; başarısız/hata/atlanan sayıları sıfır.
-Paket tutarlılığı: `pip check` başarılı.
+Q benzersiz sorgu terimleri; T(d,z), d ürününün z bölgesindeki terimler olsun.
 
-Testlerle bulunan ve giderilen sorunlar:
-
-1. Matematiksel eşit skorların kayan nokta artıklarıyla farklı sıralanması;
-   motor skorlarına 12 ondalık hassasiyet politikası uygulandı.
-2. Eksik motor testinin önceden yüklenmiş alt modülü temizlememesi;
-   test izolasyonu düzeltildi, beklentiler korundu.
-3. PyArrow 26.0.1'in NumPy 1.26 ile çalışmaması;
-   bağımlılıklar NumPy 2.2.6 ile doğrulandı.
-
-## 9. Deneysel analiz sonuçları
-
-Mevcut karşılaştırma komutu gerçek SearchEngine üzerinde 20 sorgu × 3 model =
-60 arama çalıştırdı. Bütün sorgularda `top_k=10`, parametrik filtreler `None` idi.
-Sonuçlar `comparison_results.csv` dosyasına yazıldı; beş grafik bu dosyadan üretildi.
-Model A/B/C ağırlıkları değiştirilmedi.
-
-| Model | P@5 | P@10 | R@5 | R@10 | F1@5 | Tahmini CTR@10 | Ortalama ms |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A — Standart | 0.850 | 0.825 | 0.344167 | 0.565000 | 0.446905 | 0.72100 | 0.072085 |
-| B — Eşit | 0.850 | 0.825 | 0.348333 | 0.569167 | 0.451905 | 0.72100 | 0.063660 |
-| C — Başlık odaklı | 0.850 | 0.800 | 0.344167 | 0.552500 | 0.446905 | 0.71525 | 0.062950 |
-
-P@5 üç modelde eşittir. Bu katalogda B'nin R@10 ve F1@5 değeri biraz yüksektir;
-bu sonuç genel bir üstünlük kanıtı değildir. A ve B'nin tahmini CTR'si eşittir.
-Süreler her sorgunun tek ölçümünden hesaplanmıştır; istatistiksel hız kıyaslaması
-yapılamaz. Sonuçsuz sorgu dahil 20 sorgu makro ortalamaya katılmıştır.
-
-`kablosuz kulaklık` sorgusunda A ve C ilk sırada JBL kulaklık getirirken B, aynı
-terimlerin yorumda geçmesi ve ID eşitlik kuralı nedeniyle Samsung Galaxy A55
-telefonu getirir. C modelinin ilk onuna yalnızca “kablosuz” eşleşmesiyle fareler
-de girebilir. `kamera telefon` sorgusunda telefon standının başlığındaki
-“telefon” sözcüğü A/C'de yüksek puan alabilir. Bunlar OR aday seçimi, bölge
-ağırlıkları ve anlamsal çözümleme olmamasının somut sınırlamalarıdır; sonuçları
-iyileştirmek için veri veya etiketler sonradan değiştirilmemiştir.
-
-**Tahmini CTR gerçek kullanıcı tıklama verisi değildir.** Sabit sıra
-olasılıkları, ikili alaka ve tek tıklama varsayımı kullanılır. 150 sentetik
-ürünün paket tekrarları, küçük sorgu kümesi ve bağımsız insan anotasyonu olmaması
-deneyin dış geçerliliğini sınırlar. Bu çalışma bir akademik algoritma demosudur.
-
-## 10. Entegrasyon durumu
-
-Gerçek `src.search_engine.SearchEngine` arayüz ve deneyler tarafından kullanılır;
-üretimde mock motor bulunmaz. Ürün/sorgu ID uyumu ve etiket üretiminin
-tekrarlanabilirliği test edilmiştir. Yeni AppTest kontrolleri:
-
-- Apple, kablosuz kulaklık ve Android tablet aramaları.
-- Birleşik kategori, dahil fiyat sınırları ve minimum puan.
-- A/B/C model değiştirme ve gerçek sıralama değişikliği.
-- Sonuçsuz ve boş sorgu; top-K.
-- İki sekme, gerçek metrik tablosu ve beş grafik.
-- Sentetik veri ve simüle CTR açıklamaları.
-
-Kaydedilmiş kalite metrikleri gerçek motorla yeniden hesaplanıp CSV ile
-karşılaştırılmıştır. Grafik çubuklarının yüksekliği gerçek CSV değerleriyle
-doğrulanmıştır. PNG'ler oluşturulmuş, CTR grafiği ayrıca görsel olarak incelenmiştir.
-Canlı Streamlit sunucusunun `/` ve `/_stcore/health` uçları HTTP **200** dönmüştür.
-
-## 11. Uygulama çalıştırma komutları
-
-Windows PowerShell, proje kökünde:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address=127.0.0.1
-.\.venv\Scripts\python.exe -m experiments.comparison
-.\.venv\Scripts\python.exe -m experiments.visualization
-.\.venv\Scripts\python.exe -m pytest -v
+```text
+match(d,z,Q) = |Q ∩ T(d,z)| / |Q|
+S(d,Q) = Σ_z w_z × match(d,z,Q),    w_z ≥ 0, Σ_z w_z = 1
 ```
 
-Yeni bilgisayarda önce `python -m venv .venv` çalıştırılır. Uygulama adresi
-`http://127.0.0.1:8501`'dir. `.venv` ve geçici test kayıtları teslim deposuna girmez.
+Tek terimde `match` 0/1'dir. Tekrar eden sorgu terimleri skoru artırmaz.
+Boş sorguda skor 0, eşleşen bölgeler boş listedir; filtreli katalog taranır.
+Ağırlık toplamı `1e-6` mutlak toleransla doğrulanır, sonuç [0,1]'e sıkıştırılıp
+12 ondalığa yuvarlanır. Eşit skorda küçük ürün ID'si önce gelir.
 
-## 12. Git branch ve commit durumu
+| Model | Başlık | Marka | Açıklama | Yorum |
+| --- | ---: | ---: | ---: | ---: |
+| A — Standart | 0,40 | 0,30 | 0,20 | 0,10 |
+| B — Eşit | 0,25 | 0,25 | 0,25 | 0,25 |
+| C — Başlık odaklı | 0,60 | 0,20 | 0,15 | 0,05 |
 
-Yerel branch: `feature/search-core`; taban commit: `e9282fc`.
-`origin/feature/interface-analytics` commit'i `200d8fe` zaten bu tabanın atasıdır.
-Dolayısıyla ayrı bir integration branch'i veya yeni merge gerekmemiştir.
-Önceki geliştiricinin commit geçmişi korunmuştur.
+Örnek: ID 1 Apple iPhone 15 ürününde `apple` başlık ve markada bulunur.
+A modeli skoru `0,40 + 0,30 = 0,70` olur. Yalnız yorumda geçen Apple ise
+0,10 katkı yapar; yorumun olumsuz veya rakip marka bağlamı çözümlenmez.
 
-Kullanıcının belirttiği Git yazar bilgileri yalnızca bu depoda `--local` olarak
-ayarlandı; global ayarlar değiştirilmedi. Geliştirme, test, entegrasyon ve
-dokümantasyon ayrı yerel commitlerle kaydedildi. Geliştirme commitleri:
+## 4. Zaman ve alan karmaşıklığı
 
-- `22d8263`: sentetik katalog ve Weighted Zone Search çekirdeği.
-- `451276e`: 85 çekirdek test vakası ve doğrulanmış bağımlılıklar.
-- `5493f18`: gerçek motor entegrasyonu, 10 entegrasyon vakası ve deney çıktıları.
+N ürün sayısı, L toplam metin uzunluğu, V bölge-terim sayısı, P postings sayısı,
+q benzersiz sorgu terimi sayısı, H sorguya ait postings uzunlukları toplamı,
+C aday sayısı, F filtreyi geçen aday sayısı ve K sonuç limiti olsun.
+Dictionary/set erişimlerinin beklenen sabit zamanlı olduğu varsayılır.
 
-Bu rapor ve ortak dokümantasyon ayrıca `docs: add core and final delivery reports`
-mesajlı commit ile kaydedilmiştir. Yeni push yapılmadı.
-Pushlanacak branch `feature/search-core`, PR hedefi `main` olmalıdır.
-Main'e push, uzak merge, force push veya branch silme yapılmadı.
+| İşlem | Karmaşıklık |
+| --- | --- |
+| Katalog/indeks kurulumu | Beklenen O(L); dört bölge sabit |
+| Kalıcı bellek | Ürünlerle O(L+N+V+P), yalnız indeks O(V+P) |
+| Sorgu tokenizasyonu | O(sorgu metin uzunluğu) |
+| Postings ve filtreleme | O(4q+H+C) |
+| Skor, sıralama ve kesme | O(4F + F log F + min(K,F)) |
+| Ek sorgu belleği | O(q+C+F) |
+| Boş sorgu | O(N + F log F) |
 
-## 13. Kalan işler
+Tüm uygun sonuçlar sıralanır; heap tabanlı O(F log K) uygulanmamıştır.
+Genel bir terim bütün katalogda bulunursa C=N olabilir.
 
-Çekirdek yazılım, deney ve otomatik entegrasyon işleri tamamlandı.
-Teslim işlemi için geliştirme branch'inin pushlanması ve main'e alınacak PR'nin
-incelenmesi kaldı; bu çalışmada uzak depoya yazılmadı.
-İki geliştiricinin içerik etiketlerini bağımsız biçimde gözden geçirmesi ve
-demoyu tarayıcıda son kez görsel kontrol etmesi önerilir.
+## 5. Parametrik filtreleme
 
-## 14. Bilinen hatalar veya doğrulanamayan noktalar
+Kategori tam ve büyük/küçük harfe duyarlı metin eşitliğidir. Minimum/maksimum
+fiyat ve minimum puan dahil sınırlardır; `None` filtreyi kapatır. Koşullar AND
+ile birleştirilir ve sıralama/top_k öncesinde uygulanır. Negatif veya sonlu
+olmayan fiyat, 0–5 dışı puan ve ters fiyat aralığı reddedilir. Boş sorgu aynı
+filtreleri bütün katalogda uygular.
 
-Geçen test kapsamı içinde açık çalıştırma hatası yoktur. Tarayıcıda gerçek
-görsel/etkileşim denetimi yapılmadı; AppTest ve canlı HTTP kontrolleri kullanıldı.
-Bağımsız insan alaka etiketleri ve gerçek kullanıcı davranışı bulunmuyor.
-Eski raporda belirtilip depoya eklenmeyen 47 test tekrar çalıştırılmış sayılmadı.
-Python 3.11.5/Windows ortamı doğrulandı; diğer işletim sistemi ve Python
-sürümleri ayrıca çalıştırılmadı.
+## 6. Veri seti özellikleri
 
-Teslim dosyalarında özel anahtar, yaygın GitHub/OpenAI anahtar ve AWS erişim
-anahtarı desenleri tarandı; eşleşme bulunmadı. Öğrenci numarası veya kişisel
-öğrenci belgesi eklenmedi. Bu sınırlı desen kontrolü kapsamlı güvenlik denetimi değildir.
+`data/products.csv`: 150 ürün, 19 marka; Telefon, Bilgisayar, Kulaklık,
+Televizyon, Tablet ve Aksesuar kategorilerinde 25'er kayıt. 30 temel ürünün
+beş renk/paket çeşidi vardır. Fiyatlar 400–55.860 TL, puanlar 3,5–4,9'dur.
+Sütunlar `id,title,brand,description,review,category,price,rating` biçimindedir.
+ID tamsayı/benzersiz, fiyat ve puan sonlu sayıdır; CSV UTF-8/BOM destekler.
 
-## 15. Teslim hazırlık durumu
+**Katalog sentetiktir. Fiyatlar, özellikler ve yorumlar gerçek satış veya müşteri
+verisi değildir.** Üç veri dosyası repoda hazırdır; harici indirme gerekmez.
+`scripts/build_catalog.py` veri ve etiketleri deterministik olarak üretir.
+`queries.json` 20 sorgu içerir; 19'unda alakalı ürünler, `buzdolabı` sorgusunda
+boş alaka listesi vardır. `query_criteria.json` içerik ölçütlerini açıklar.
+Etiketler asistan tarafından yazılan ürün içeriği kurallarından üretilmiştir;
+motor sıralamasından türetilmez. Bağımsız insan değerlendirmesi yapılmamıştır.
 
-Kütüphane, çalışır yerel Streamlit demo, 150 ürünlük katalog, gerçek çalıştırılmış
-deney CSV'si, beş grafik, teknik raporlar ve kurulum talimatları hazırdır.
-Akademik sonuçlar sentetik veri/kurallı etiket sınırlamalarıyla sunulmalıdır.
-Uzak GitHub teslimi yapılmış değildir; yerel dosyalar teslim için hazırlanmıştır.
+## 7. Deney metodolojisi ve metrikler
+
+A/B/C aynı motor ve aynı 20 sorguyla değerlendirilir: 60 arama, `top_k=10`,
+tüm parametrik filtreler `None`. Sonuçsuz sorgu dahil bütün sorgular makro
+ortalamaya katılır. Her sorgunun F1'i önce hesaplanır, sonra ortalanır.
+`perf_counter()` yalnız arama çağrısını ölçer; indeks kurma, metrik hesaplama
+ve dosya yazma dahil değildir. Her model/sorgu çifti tek kez ölçülür.
+
+G alakalı ürün kümesi, H_K ilk K'daki farklı alakalı ürün sayısı olsun:
+
+```text
+Precision@K = H_K / K
+Recall@K = H_K / |G|               (G boşsa 0)
+F1@5 = 2 × Precision@5 × Recall@5 / (Precision@5 + Recall@5)
+F1@5 = 0                          (iki metrik de 0 ise)
+Makro ortalama = sorgu metriklerinin toplamı / 20
+Tahmini CTR@10 = Σ_(alakalı ürünün ilk sırası i ≤ 10) p_i
+```
+
+K'dan az sonuçta Precision paydası yine K'dır. Tekrarlı ürün yalnız ilk
+görünümünde katkı verir. CTR sıra olasılıkları
+`[0.30, 0.18, 0.12, 0.08, 0.06, 0.04, 0.03, 0.02, 0.015, 0.01]` olup toplam
+0,855'tir; tıklamama olasılığı 0,145'tir. Eksik sıraların olasılığı tıklamamaya
+eklenir. Tek tıklama varsayımı kullanılır; rastgele örnekleme yapılmaz.
+**Tahmini CTR gerçek kullanıcı tıklama verisi değildir.**
+
+## 8. Üç modelin sonuçları
+
+Aşağıdaki değerler repodaki [gerçek deney CSV'sinden](comparison_results.csv)
+alınmıştır. Temiz ortam yeniden üretimi kalite sütunlarını bu dosyayla karşılaştırır.
+
+| Model | P@5 | P@10 | R@5 | R@10 | F1@5 | Tahmini CTR@10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 0,850 | 0,825 | 0,344167 | 0,565000 | 0,446905 | 0,72100 |
+| B | 0,850 | 0,825 | 0,348333 | 0,569167 | 0,451905 | 0,72100 |
+| C | 0,850 | 0,800 | 0,344167 | 0,552500 | 0,446905 | 0,71525 |
+
+Kaydedilmiş önceki deneyin ortalama süreleri A=0,072085 ms, B=0,063660 ms,
+C=0,062950 ms'dir. Bunlar güncel temiz kurulum süreleri değildir; güncel
+yeniden üretim süreleri doğrulama özetinde ayrı tutulur. Sürelerin eşit çıkması
+beklenmez ve bu tek ölçümlerden model hız üstünlüğü çıkarılamaz.
+
+## 9. Grafikler ve sonuçların yorumlanması
+
+![Precision@5 karşılaştırması](graphs/precision_at_5.png)
+
+Precision@5 üç modelde eşittir. İlk beşteki ortalama başarı bu sorgu setinde
+ağırlık değişimlerinden etkilenmemiştir; tüm sıralamaların aynı olduğu anlamına gelmez.
+
+![Recall@10 karşılaştırması](graphs/recall_at_10.png)
+
+B'nin Recall@10 ve F1@5 değeri biraz yüksektir. Yalnız bu küçük sentetik katalog
+için gözlemdir; istatistiksel anlamlılık veya genel üstünlük iddiası yoktur.
+
+![Tahmini CTR@10 karşılaştırması](graphs/estimated_ctr_at_10.png)
+
+A ve B'nin tahmini CTR'si eşittir; C biraz düşüktür. Sonuç sabit konum
+olasılıklarına bağlıdır; ticari tıklama başarısı olarak yorumlanamaz.
+
+![Kaydedilmiş deneyin ortalama sorgu süresi](graphs/mean_query_time_ms.png)
+
+Grafik kaydedilmiş deneyin sürelerini gösterir. İşletim sistemi, önbellek ve
+anlık yük süreleri değiştirir; tekrarlı ölçüm/güven aralığı olmadan hız sıralaması kurulmaz.
+
+![Ağırlık dağılımları](graphs/weight_distribution.png)
+
+C başlığa, B tüm alanlara eşit önem verir. `kablosuz kulaklık` sorgusunda A/C
+ilk sırada JBL kulaklık, B yorum eşleşmeleri ve ID eşitlik kuralıyla Samsung
+Galaxy A55 telefonu getirir. OR aday seçimi ve bağlam çözümlemesinin olmaması
+bu sonucu açıklayabilir. Veriler bir modeli kazandırmak için değiştirilmemiştir.
+
+## 10. Kurulum, kabul testleri ve yeniden üretim
+
+Windows PowerShell ve Linux/macOS kurulumları, test ve deney komutları
+[README](../README.md) içindedir. Desteklenen sürüm Python 3.11; bu teslimde
+çalıştırılan ortam Windows/Python 3.11.5'tir. API anahtarı, harici servis veya
+ortam değişkeni gerekmez. Doğrudan bağımlılıklar `requirements.txt` ile kurulur.
+
+85 çekirdek, 108 değerlendirme ve 10 entegrasyon vakası olmak üzere 203 test
+vardır. AppTest gerçek motorla ürün arama, kategori/fiyat/puan filtreleri,
+A/B/C seçimi, boş/sonuçsuz sorgular, deney tablosu ve beş grafiği denetler.
+Canlı Streamlit HTTP ve health kontrolleri ayrıca yapılır. Güncel sonuçlar,
+temiz ortam sürümleri, güvenlik ve taşınabilirlik kanıtları
+[validation_summary.json](validation_summary.json) dosyasındadır.
+
+## 11. Projenin sınırlamaları
+
+- Küçük sentetik katalog, paket tekrarları ve 20 sorgu genellenebilirliği sınırlar.
+- Bağımsız insan alaka etiketlemesi ve gerçek tıklama ölçümü yoktur.
+- Stemming, eş anlamlı, yazım düzeltmesi, TF-IDF ve anlamsal arama yoktur.
+- Olumsuzlama/rakip marka bağlamı çözümlenmez; OR seçimi kısmi eşleşme getirir.
+- Türkçe I/İ kuralı tüm yabancı marka yazımlarını birleştirmez.
+- Kategori tam ve harfe duyarlı eşitlikle filtrelenir.
+- Süreler tek ölçümlüdür; hız üstünlüğü veya istatistiksel anlamlılık göstermez.
+- Linux/macOS, diğer Python sürümleri ve gerçek tarayıcı görsel görünümü bu
+  kabul çalıştırmasında doğrulanmış olarak sunulmaz.
+- Geçişli paketler tamamen kilitlenmemiştir; kurulan sürümler kanıtta kayıtlıdır.
+
+## 12. Ekip ve korunan görev dağılımı
+
+Ekip lideri Oğuz Kaan Sakkaf (2309111122), ekip üyesi Halid Hocaoğlu (2309111175).
+Ders ve GitHub adresi raporun başındadır.
+
+Birinci geliştirici: katalog, ön işleme, ters indeks, skorlama, filtreler,
+SearchEngine, çekirdek testleri ve raporu; ortak kurulum ve son entegrasyon.
+İkinci geliştirici: Streamlit arayüzü, metrikler, model karşılaştırması,
+görselleştirme, mevcut değerlendirme testleri ve analitik rapor.
+Mevcut görev dağılımı korunur; isimlerin teknik rollerle eşleşmesi
+doğrulanmadığından ek kişi–katkı iddiası yapılmaz.

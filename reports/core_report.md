@@ -1,7 +1,16 @@
 # Çok Alanlı Ürün Arama Motoru — Çekirdek Teknik Raporu
 
-Tarih: 3 Aralık 2026 (Europe/Istanbul). Ders: Akıllı Bilgi Erişim Sistemleri ve
-Metin Analitiği, Proje 1.2. Kapsam: birinci geliştiricinin çekirdeği ve son entegrasyon.
+**Ekip lideri:** Oğuz Kaan Sakkaf — 2309111122
+
+**Ekip üyesi:** Halid Hocaoğlu — 2309111175
+
+**Ders:** Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği
+
+**GitHub:** https://github.com/halidhocaoglu/ecommerce-zone-search-engine_HARUN_BOLAT_DERS
+
+**Son teslim:** 30 Aralık 2026
+
+Güncelleme: 29 Aralık 2026. Kapsam: mevcut çekirdek ve entegrasyon.
 
 ## 1. Projenin amacı
 
@@ -187,39 +196,18 @@ Sıralama azalan skor, eşit skorda artan ID'dir. Mevcut Streamlit constructor v
 arama çağrıları değiştirilmeden gerçek motorla çalışmıştır. Üretim demosunda
 mock motor yoktur. `engine.index_stats` ek, salt istatistik döndüren özelliktir.
 
-## 12. Gerçek test sonuçları
+## 12. Kabul testi kapsamı ve kanıtları
 
-Çalıştırılan çekirdek komutu:
+39 çekirdek test fonksiyonu parametrizasyonla 85 vaka üretir. Katalog doğrulama,
+Unicode tokenizasyon, postings, manuel skor, çok terimli kapsama, ağırlıklar,
+filtreler, eşitlik, hatalı girdiler ve iç durumun korunması sınanır.
+108 değerlendirme ve 10 entegrasyon vakasıyla toplam 203 test vardır.
+Entegrasyon paketi gerçek katalog/motorla aramayı, filtreleri, A/B/C modellerini,
+analiz tablosunu, beş grafiği ve kaydedilmiş kalite metriklerini kontrol eder.
 
-```text
-.venv\Scripts\python.exe -m pytest tests/test_search_engine.py -v
-85 passed in 0.33s
-```
-
-39 çekirdek test fonksiyonu parametrizasyonla 85 vaka üretir. Kontrollü fixture
-ürünleri kullanılır. Katalog doğrulama, Unicode, postings, manuel skor, çok
-terimli kapsama, ağırlıklar, filtreler, eşitlik, hatalı girdiler ve durumun
-korunması test edilir. Katalogu yeniden tokenlaştıran veya ürünleri tam tarayan
-bir arama ayrıca başarısız olacak şekilde kontrol edilmiştir.
-
-Birleşik paket:
-
-```text
-.venv\Scripts\python.exe -m pytest -v --junitxml=reports/test_results.xml
-203 passed in 18.21s
-```
-
-Dağılım: 85 çekirdek, 108 mevcut değerlendirme, 10 yeni entegrasyon vakası;
-0 başarısız, 0 hata, 0 atlanan. `pip check`: `No broken requirements found`.
-Streamlit AppTest gerçek katalog ve motorla çalışmıştır: Apple, kablosuz
-kulaklık, çok kelimeli arama, fiyat/kategori/puan, A/B/C, boş/sonuçsuz sorgular,
-analiz tablosu ve beş grafik doğrulanmıştır. Canlı HTTP uçları 200 dönmüştür.
-Tarayıcı görsel denetimi yapılmamıştır; CTR PNG'si ayrıca görsel olarak okunmuştur.
-
-İlk testler kayan nokta eşitlik hatasını ortaya çıkarmış, skor hassasiyet
-politikasıyla düzeltilmiştir. Birleşik testte Python modül önbelleğinden kaynaklı
-eksik motor simülasyonu düzeltilmiş; test beklentileri korunmuştur. İlk arayüz
-denemesindeki PyArrow/NumPy uyumsuzluğu NumPy 2.2.6 ile giderilmiştir.
+Kurulum ve test komutları [README](../README.md) içindedir. Temiz ortamın
+gerçek sonuçları, sürümleri ve HTTP kontrolleri [validation_summary.json](validation_summary.json)
+içindedir. Eski geliştirme çalıştırmalarının süreleri güncel sonuç olarak kullanılmaz.
 
 ## 13. Birinci geliştiricinin katkıları
 
@@ -230,6 +218,6 @@ içerik ölçütleriyle tamamlanmış; gerçek deneyler, grafikler ve arayüz en
 
 İkinci geliştiricinin arayüzü, değerlendirme formülleri, modelleri ve grafik
 uygulaması korunmuştur. Sadece veri niteliği açıklaması, test izolasyonu,
-etiket kaynağını yanlış adlandırmayan docstring ve eski rapora güncel ek
+etiket kaynağını yanlış adlandırmayan docstring ve teknik raporların güncellenmesi
 uygulanmıştır. Ayrıntılı deney sonuçları [final_report.md](final_report.md),
 ikinci geliştiricinin yöntemi [analytics_report.md](analytics_report.md) içindedir.
